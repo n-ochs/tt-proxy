@@ -27,6 +27,38 @@ packages/
   shared/        TypeScript types shared between frontend and backend
 ```
 
+```
+├── apps/
+│   ├── backend/
+│   │   └── src/
+│   │       ├── index.ts                  Server entry point, CORS, logger, rate limiter
+│   │       ├── routes/
+│   │       │   └── video.ts              POST /api/video endpoint
+│   │       ├── services/
+│   │       │   ├── urlResolver.ts        Follows shortened URL redirects
+│   │       │   ├── paramStripper.ts      Strips query params from URLs
+│   │       │   ├── videoExtractor.ts     Scrapes video CDN URL from TikTok page
+│   │       │   └── videoProxy.ts         Proxies video bytes from CDN to client
+│   │       └── lib/
+│   │           ├── constants.ts          Timeouts, headers, redirect limits
+│   │           ├── validation.ts         URL and CDN domain validation (SSRF protection)
+│   │           └── tikTokUrl.ts          TikTok URL parse/format helpers
+│   └── frontend/
+│       └── src/
+│           ├── main.ts                   Vue app entry point
+│           ├── styles.css                Global styles and CSS variables
+│           ├── App.vue                   Root component, layout and state routing
+│           ├── components/
+│           │   ├── UrlInput.vue          Search bar with client-side validation
+│           │   └── VideoPlayer.vue       Video element wrapper
+│           └── composables/
+│               └── useVideoFetch.ts      Fetch lifecycle, blob URL management
+└── packages/
+    └── shared/
+        └── src/
+            └── types.ts                  Shared TypeScript interfaces
+```
+
 ### Backend (`apps/backend`)
 
 Built with [Hono](https://hono.dev), running on [Bun](https://bun.sh).
