@@ -26,14 +26,3 @@ videoRoute.post("/video", async (c) => {
     return c.json({ error: e.message || "Unknown error" }, 500);
   }
 });
-
-// GET /api/stream?url=<encodedStreamUrl> — streams video bytes for <video src="">
-videoRoute.get("/stream", async (c) => {
-  try {
-    const streamUrl = c.req.query("url");
-    if (!streamUrl) return c.json({ error: "Missing url parameter" }, 400);
-    return proxyVideoStream(c, streamUrl);
-  } catch (e: any) {
-    return c.json({ error: e.message || "Unknown error" }, 500);
-  }
-});

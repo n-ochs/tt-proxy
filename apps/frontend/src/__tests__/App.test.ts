@@ -19,7 +19,7 @@ describe("App", () => {
       fetchVideo: vi.fn(),
     });
     const wrapper = mount(App);
-    expect(wrapper.find("h1").text()).toBe("TikTok Clean Viewer");
+    expect(wrapper.find("h1").text()).toBe("Clean Viewer");
   });
 
   it("shows loading state when fetching", () => {
@@ -30,7 +30,7 @@ describe("App", () => {
       fetchVideo: vi.fn(),
     });
     const wrapper = mount(App);
-    expect(wrapper.find("[role='status']").text()).toContain("Loading video");
+    expect(wrapper.find("[role='status']").text()).toContain("Fetching your video");
   });
 
   it("shows error message when fetch fails", () => {
@@ -48,12 +48,12 @@ describe("App", () => {
     mockedUseVideoFetch.mockReturnValue({
       loading: ref(false),
       error: ref(null),
-      videoSrc: ref("http://localhost:3001/api/stream?url=test"),
+      videoSrc: ref("blob:http://localhost:5173/fake-blob-url"),
       fetchVideo: vi.fn(),
     });
     const wrapper = mount(App);
     const video = wrapper.find("video");
     expect(video.exists()).toBe(true);
-    expect(video.attributes("src")).toBe("http://localhost:3001/api/stream?url=test");
+    expect(video.attributes("src")).toBe("blob:http://localhost:5173/fake-blob-url");
   });
 });

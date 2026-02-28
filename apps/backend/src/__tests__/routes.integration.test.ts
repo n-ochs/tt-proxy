@@ -84,14 +84,6 @@ describe("Hono routes integration", () => {
     expect(body.error).toBeTruthy();
   });
 
-  it("GET /api/stream missing url param — returns 400", async () => {
-    const res = await app.request("/api/stream");
-
-    expect(res.status).toBe(400);
-    const body = await res.json();
-    expect(body).toEqual({ error: "Missing url parameter" });
-  });
-
   it("CORS headers present on preflight request", async () => {
     const res = await app.request("/api/video", {
       method: "OPTIONS",
