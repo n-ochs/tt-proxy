@@ -159,4 +159,6 @@ The backend has integration tests that mock `fetch` at the global level to simul
 - The backend spoofs a Chrome User-Agent and TikTok Referer/Origin headers. If TikTok changes their page structure or CDN auth, the extractor will break.
 - The rehydration JSON path (`__DEFAULT_SCOPE__ > webapp.video-detail > itemInfo > itemStruct > video > playAddr`) is specific to TikTok's current frontend. This is the most fragile part of the app.
 - Video bytes are fully buffered through the backend. There's no range request support, so seeking in long videos won't work until the full file is downloaded.
-- There's no rate limiting, auth, or caching. This is a local tool, not a production service.
+- The API is rate limited to 10 requests per minute per IP. The rate limiter uses an in-memory store, so it resets on server restart and won't work across multiple instances without a shared store (like Redis).
+- CDN URLs are validated against a whitelist of known TikTok domains to prevent SSRF. If TikTok starts using new CDN domains, you'll need to update the list in `src/lib/validation.ts`.
+- Error messages from unexpected exceptions are replaced with a generic message to avoid leaking server internals.
