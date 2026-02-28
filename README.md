@@ -194,3 +194,7 @@ The backend has integration tests that mock `fetch` at the global level to simul
 - The API is rate limited to 10 requests per minute per IP. The rate limiter uses an in-memory store, so it resets on server restart and won't work across multiple instances without a shared store (like Redis).
 - CDN URLs are validated against a whitelist of known TikTok domains to prevent SSRF. If TikTok starts using new CDN domains, you'll need to update the list in `src/lib/validation.ts`.
 - Error messages from unexpected exceptions are replaced with a generic message to avoid leaking server internals.
+
+## Disclaimer
+
+This project is for educational purposes and local development only. It is not affiliated with, endorsed by, or associated with TikTok or ByteDance in any way. Use it at your own risk. The author takes no responsibility for how this software is used or for any consequences that may result from its use. If you deploy this publicly, that's on you.
