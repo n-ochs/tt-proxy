@@ -1,0 +1,19 @@
+{
+  "name": "@tiktok-clean-viewer/backend",
+  "private": true,
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "@tiktok-clean-viewer/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/bun": "^1.2.0",
+    "vitest": "^3.2.1",
+    "fast-check": "^4.1.1"
+  }
+}
