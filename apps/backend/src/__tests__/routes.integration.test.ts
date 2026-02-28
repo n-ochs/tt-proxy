@@ -84,6 +84,44 @@ describe("Hono routes integration", () => {
     expect(body.error).toBeTruthy();
   });
 
+  it("POST /api/video with invalid URL — returns 400", async () => {
+    const res = await app.request("/api/video", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: "https://example.com/not-tiktok" }),
+    });
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Not a valid TikTok URL");
+  });
+
+  it("POST /api/video with missing url — returns 400", async () => {
+    const res = await app.request("/api/video", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    });
+
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toBe("Missing url field");
+  });
+
+  it("POST /api/video sanitizes unknown errors", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new Error("ECONNREFUSED 127.0.0.1:5432"));
+
+    const res = await app.request("/api/video", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: "https://www.tiktok.com/t/ZThtC1y9c/" }),
+    });
+
+    expect(res.status).toBe(500);
+    const body = await res.json();
+    expect(body.error).toBe("Something went wrong while fetching the video");
+  });
+
   it("CORS headers present on preflight request", async () => {
     const res = await app.request("/api/video", {
       method: "OPTIONS",

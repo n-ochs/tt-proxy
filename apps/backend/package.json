@@ -7,8 +7,9 @@
     "test": "vitest --run"
   },
   "dependencies": {
+    "@tiktok-clean-viewer/shared": "workspace:*",
     "hono": "^4.7.0",
-    "@tiktok-clean-viewer/shared": "workspace:*"
+    "hono-rate-limiter": "^0.5.3"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
